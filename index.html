@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Our 2026, before midnight</title>
+<meta name="claude:search" content="A New Year countdown and couple's recap. A spinning vinyl sits in the middle, with camera-shaped widgets that open letters, photos and small quizzes with confetti.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#24163a;--plum:#3a2559;--cream:#fff3dc;--pink:#ff8fb1;--gold:#ffc857;--ink:#2b1c33;color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--cream);font:16px/1.6 "Bricolage Grotesque",system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:24px 16px;text-align:center}
+h1{font:600 clamp(2.2rem,7vw,3.6rem)/1.1 Caveat,cursive;margin:0}
+#count{font-size:clamp(2.4rem,11vw,6rem);font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1.1}
+.hello{white-space:pre-line;max-width:65ch;margin:12px auto 28px}
+.stage{display:grid;grid-auto-flow:row dense;grid-template-columns:1fr 1fr;gap:18px;align-items:center}
+.deck{grid-column:1/-1;grid-row:1}
+@media(min-width:800px){.stage{grid-template-columns:1fr 1.5fr 1fr}.deck{grid-column:2;grid-row:1/4}.l{grid-column:1}.r{grid-column:3}}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.cam{position:relative;background:var(--cream);color:var(--ink);border:0;border-top:16px solid var(--pink);border-radius:18px;padding:12px;margin-top:8px}
+.cam:before{content:"";position:absolute;top:-28px;left:16px;width:34px;height:12px;background:var(--gold);border-radius:6px 6px 0 0}
+.lens{width:96px;height:96px;margin:auto;border-radius:50%;border:9px solid var(--ink);background:var(--plum) center/cover;box-shadow:0 0 0 4px #b9a9c4}
+.cam b{display:block;margin-top:10px;font:600 1.4rem Caveat,cursive}
+.disc{width:min(100%,340px);aspect-ratio:1;margin:auto;border-radius:50%;background:repeating-radial-gradient(#111 0 3px,#2a2430 4px 5px);display:grid;place-items:center;animation:spin 4s linear infinite}
+.disc span{width:40%;aspect-ratio:1;border-radius:50%;background:var(--pink);color:var(--ink);display:grid;place-content:center;font:600 1.5rem/1.1 Caveat,cursive}
+@keyframes spin{to{transform:rotate(360deg)}}
+.paused{animation-play-state:paused}
+.pill{background:var(--gold);color:var(--ink);border:0;border-radius:99px;padding:9px 18px;font-weight:700;margin:6px}
+dialog{width:min(94vw,560px);max-height:90dvh;border:0;border-radius:20px;padding:20px;background:var(--cream);color:var(--ink);overflow:auto}
+dialog::backdrop{background:#120a1fd9}
+.photo{display:grid;place-items:center;width:100%;min-height:220px;border:8px solid #fff;background:#e8d8ea;cursor:pointer}
+.photo img{max-width:100%;display:block}
+.letter{white-space:pre-line;text-align:left}
+.quiz{border-top:2px dashed var(--pink);padding-top:12px;text-align:center}
+.quiz input[type=text]{font:inherit;padding:8px;max-width:100%}
+#msg{font-weight:700;font-size:1.15rem}
+main{position:relative;z-index:1}#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#count{transition:color .2s,text-shadow .7s}
+#gate{position:fixed;inset:0;z-index:5;background:var(--night);display:grid;place-content:center;justify-items:center;padding:24px;text-align:center}
+#gate[hidden]{display:none}
+.bit{position:fixed;top:-12px;width:9px;height:14px;pointer-events:none;animation:fall 2.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){.disc,.bit{animation:none}.bit{display:none}}
+body{background:linear-gradient(#0d1038,#3a2559 55%,#b85c7a) fixed}
+#city{position:fixed;left:0;right:0;bottom:0;width:100%;height:55vh;pointer-events:none}
+#gate{background:#24163af2}
+.stage{position:relative}.stage>*{position:relative;z-index:1}
+.stage>#web{position:absolute;inset:0;width:100%;height:100%;z-index:0;fill:none;stroke:#fff;stroke-width:1.5;opacity:.75;pointer-events:none;overflow:visible}
+.cam{width:100%;max-width:210px;justify-self:center;margin-top:14px;padding:34px 8px 8px;color:#fff3dc;border:0;border-radius:14px;background:linear-gradient(#e8e8ec 0,#a9a9b2 27px,#55555e 28px,#2a2730 31px,#17151b);box-shadow:0 8px 16px #0007,inset 0 0 0 1px #fff4}
+.cam:before{top:-11px;left:50%;margin-left:-32px;width:64px;height:12px;background:linear-gradient(#eee,#999)}
+.cam:after{content:"";position:absolute;top:-6px;right:18px;width:22px;height:7px;border-radius:4px 4px 0 0;background:#d9485f}
+.cam i{position:absolute;top:7px;left:12px;width:30px;height:16px;border-radius:3px;border:3px solid #444;background:linear-gradient(135deg,#bfe6ff,#24405e 60%)}
+.cam i+i{left:auto;right:12px;background:linear-gradient(135deg,#fff,#cfd6e6)}
+.lens{position:relative;width:104px;height:104px;border:7px solid #0b0a0e;box-shadow:0 0 0 4px #b8b8c2,0 0 0 9px #2d2b33,0 0 0 11px #77767f;margin:8px auto 14px}
+.lens:after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,#fff7 0 12%,transparent 38%)}
+.spidey{display:block;margin:0 auto;width:90px}
+</style></head><body>
+<div id="gate"><h1>For Heart</h1><p>A little 2026 recap, made for you.</p><button class="pill" id="enter">Open it and play our song</button></div>
+<svg id="city" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+<canvas id="sky"></canvas>
+<main>
+<h1 id="title">Counting down to 2027</h1>
+<div id="count" role="timer">00:00:00</div>
+<p class="hello">HIII BABYYY HAPPY NEW YEAR POOOOOO!!! AY- teka medyo early pa hehe, -,-
+
+Anyways as this New Years countdown begins, I want you to know that you made my 2026 better in a few months of being together, initially I thought that I would end this new year all alone considering the circumstances I was in....but I just wanted you to know that I am more than thankful to have crossed paths and to walk the same path with you dear. No words can express how eternally grateful I am to be with you, well maybe there are some words pero...let's get to those shortly hehe, ANYWAYS WITHOUT FURTHER ADOOOOOOO, HERE'S A 2026 RECAP ABOUT US MADE FOR YOU!!!!</p>
+<div class="stage" id="stage">
+<div class="deck"><div class="disc paused" id="disc"><span>About<br>You</span></div>
+<button class="pill" id="toggle">Play</button><label class="pill">Add this song<input type="file" accept="audio/*" data-song="about" hidden></label>
+<p id="note" aria-live="polite"></p></div>
+</div>
+<svg class="spidey" viewBox="0 0 90 110" role="img" aria-label="A little spider hanging from a web"><path d="M45 0V55" stroke="#fff"/><g stroke="#0b0a0e" stroke-width="4" fill="none" stroke-linecap="round"><path d="M30 68L12 56 6 66M29 76L10 74 4 86M32 84L17 92 16 104M60 68L78 56 84 66M61 76L80 74 86 86M58 84L73 92 74 104"/></g><circle cx="45" cy="76" r="22" fill="#4b3570" stroke="#fff" stroke-width="1.5"/><g fill="#fff"><circle cx="37" cy="72" r="7"/><circle cx="53" cy="72" r="7"/></g><g fill="#111"><circle cx="38" cy="73" r="3.5"/><circle cx="52" cy="73" r="3.5"/></g><path d="M39 85q6 5 12 0" stroke="#ff8fb1" stroke-width="2.5" fill="none"/></svg>
+</main>
+<dialog id="box"></dialog>
+<audio id="au"></audio>
+<script>
+// Put photo links or data URIs in PHOTOS, and MP3 links or data URIs in SONGS.
+const PHOTOS=[1,2,3,4,5,6].map(n=>"photo"+n+".jpg");
+const SONGS={about:"about-you.mp3",left:"left-and-right.mp3",araw:"araw-araw.mp3",someday:"someday.mp3"};
+const NAMES={about:"About You",left:"Left and Right",araw:"Araw-araw",someday:"Someday"};
+const START={about:0,left:27,araw:45,someday:0};
+const W=[
+{n:"Borrowed things",a:`I remembered the first time you asked to borrow the periodic table and the yoga mat BWAHAHAHAHAHHAHAHA. Believe it or not I was actually happy whenever I could help you way back then pa loveloveee, anlakas-lakas ng loob mo mag ask noon ih BWAAHAHAHAHAHAHA.`,q:"Which is the most abundant gas in the earth’s atmosphere?",o:["Oxygen","Nitrogen","Carbon dioxide","Argon"],ok:[1],y:"YEYYY!!! VERY SMART MAN ANG POTATOOO KO NA YANNN HEHEHEHE"},
+{n:"Billiards pareh",a:`Billiards pareh BWAHAHAHAHAHAHA, lagi scratch BWAHAHAHAHAHAHAH, pero I hope you know that ikaw yung very first person na kasama ko mag billiards aside from my family. I hope you know that I'd treasure and would love to keep on going to bichara with you just to play pool. and hopefully sa shooting range naman next mwehehehehehe, (aughh I miss you babyyy)`,q:"Where was the first place we played pool at?",h:"nasa letter na talaga teh",t:"bichara",y:"galing-galing talaga ng babyyy na yan uyyy!"},
+{n:"First hangout",s:"left",a:`Aughhhh I miss you so very muchieee naaa huhu, I remember the first time that we both actually hanged out with each other, alam mo ba? na yung unang beses tayo nag hang out i actually was developing feelings na para sayo but I kept it all to myself? BWAHAHAHAHAHAHAHAHAHAHAHA, Twins nga kasi twins hehe -,- Pero alam mo, I hope you know that you saved me on that day, because I really was starting to get lost.`,q:"What was the first meal we ate?",o:["Carborgara","Kabogera","Carbonara"],ok:[2],y:"I love you babyyy mwehehehe, very goodon BWAHAHAHAHAHAHAH"},
+{n:"SBC",a:`Naaalala mo pa ba yung pumunta tayo SBC tas umiyak tayo parehas? BWAHAHAHAHAHAHAHAHA, that was the moment that I knew that I would love you for the rest of our days. You don't have to overthink it, you don't have to hide away the thoughts in your head from me, I'm here to give you the reassurance, the reciprocated efforts and love you so dearly deserve to have babyyyy possiblhy maybe even more, I want you to know that I love you and I'll always love and choose you, okay po loveloveee ko? hehehe`,q:"What was the first coffee order we had sa SBC? Kapag ikaww nagkamali pa dito!!!",o:["White Chocolate iced Mocha","White Chocolate iced mocha"],ok:[0,1],y:"MWEHEHEHEEHHEE, galing ng babyyy ko na yann hehehe"},
+{n:"Ala-ala",s:"araw",a:`NAKO PO!!!! Malapit nang matapos yung recap? haysttt okay na yan, second to the last naman to (maybe idk hehehe) Well, I remembered the first time we actually talked as much was when I was looking for someone to buy doomsday tickets with and watch the movie, pero alam mo ba kung ano yung unang movie na pinanood natin na mag kasama? hehehe, hint *ala-ala* I swear to my days na hindi ko inexpect na iiyak ako nun, I loved the movie, but I loved you way more babyyy, (Twins pa ba to??????) BWAHAHAHAHAHHA, I hope you know that you're very memory I'd fight to keep if ever man may mangyari saakin, babyyy, I love the thought of you, and most important of all, siyempre I love you, and you're entire being po babyyyy kkoooooooo, kaya sana wag po ikaw mag doubt na mahal na mahal ko ang BABYYYYYYY KO NA YAN UYYY!!!!  at siyempri pipiliin kita araw-araw<<33`,q:"What was the very first movie we both watched?",t:"remember",y:"Wawww na REMEMBER MO YUNNN BWAHAHAHAHAHAHAHAH, magaling-magaling, may bitaw to menn."},
+{n:"Puro",s:"someday",a:`Ahhh yesss, our last stop, Puro, to be fair dapat first to ih....pero I hold this memory dear kasi this was also the time where nag start talaga yung mga very first side quest na mag kasama tayo, and I couldn't ask for anything more but to walk the shores of legazpi, Masbate or anywhere else in the world but with you, I love you babyyy, I hope you know that I do, and I hope you know that I'd do anything for you po and that mahal kita at kamahal-mahal ka, always know that I'll be here for you alway. My babyyy, I hope you know that through better or for worse, through sickness and through health, I'd keep choosing you, and if death ever comes, I hope you know that Kahit sa afterlife natin, ikaw parin ang pipiliin ko at e-tatanong ng "Uhm..Ms, puwede po bang manligaw?" I love you babyyyyy, you did well this year, and I'm proud of you, loveloveee kooo hehe.`,q:"Mahal ba kita or Mahal ba kita?",o:["Mahal ba kita","Mahal ba kita"],ok:[0,1],y:"nahh...LOVE NA LOVE NA LOVE NA LOVEEEELOVELOVELOVELOVEEEE KO ANG BABYY KO NA YAN!!!!!"}
+];
+const $=s=>document.querySelector(s),au=$("#au"),box=$("#box"),disc=$("#disc");
+let now="about",resume=0;
+function el(tag,props,...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e}
+function play(k,at){now=k;au.pause();
+ if(!SONGS[k]){au.removeAttribute("src");$("#note").textContent=NAMES[k]+" isn’t added yet.";return}
+ $("#note").textContent="";au.src=SONGS[k];au.loop=true;
+ au.onloadedmetadata=()=>{au.currentTime=at??START[k]};au.play().catch(()=>{$("#note").textContent="Tap Play to start the music."})}
+au.onerror=()=>{$("#note").textContent=NAMES[now]+" isn’t added yet.";disc.classList.add("paused");if(now!=="about")play("about",resume)};
+au.onplay=()=>{disc.classList.remove("paused");$("#toggle").textContent="Pause"};
+au.onpause=()=>{disc.classList.add("paused");$("#toggle").textContent="Play"};
+$("#toggle").onclick=()=>{if(!au.paused)au.pause();else if(au.src)au.play();else play("about")};
+document.addEventListener("change",e=>{const f=e.target.files?.[0],k=e.target.dataset.song;if(f&&k){SONGS[k]=URL.createObjectURL(f);play(k)}});
+$("#enter").onclick=()=>{$("#gate").hidden=true;disc.classList.remove("paused");play("about")};
+function confetti(){for(let i=0;i<90;i++){const b=el("i",{className:"bit"});b.style.cssText=`left:${Math.random()*100}vw;background:${["#ff8fb1","#ffc857","#7ad3c0","#8b6cf0"][i%4]};animation-delay:${Math.random()*.6}s`;(box.open?box:document.body).append(b);setTimeout(()=>b.remove(),3400)}}
+function photo(i){const wrap=el("label",{className:"photo"});const show=src=>wrap.replaceChildren(el("img",{src,alt:"Us, photo "+(i+1)}));
+ const input=el("input",{type:"file",accept:"image/*",hidden:true,onchange:()=>{const f=input.files[0];if(f){PHOTOS[i]=URL.createObjectURL(f);show(PHOTOS[i]);$("#stage").querySelectorAll(".lens")[i].style.backgroundImage=`url(${PHOTOS[i]})`}}});
+ const empty=()=>wrap.replaceChildren("Tap to add photo "+(i+1),input);if(PHOTOS[i]){show(PHOTOS[i]);wrap.firstChild.onerror=empty}else empty();return wrap}
+function open(i){const w=W[i],msg=el("p",{id:"msg"});msg.setAttribute("aria-live","polite");
+ const check=good=>{msg.textContent=good?w.y:"Hmm, try again, babyyy!";if(good)confetti()};
+ const quiz=el("div",{className:"quiz"},el("p",{},w.q));
+ if(w.o)w.o.forEach((o,j)=>quiz.append(el("button",{className:"pill",onclick:()=>check(w.ok.includes(j))},String.fromCharCode(65+j)+". "+o)));
+ else{const inp=el("input",{type:"text",placeholder:"Your answer"});inp.setAttribute("aria-label","Your answer");const go=()=>check(inp.value.trim().toLowerCase()===w.t);inp.onkeydown=e=>{if(e.key==="Enter")go()};quiz.append(inp,el("button",{className:"pill",onclick:go},"Check"));if(w.h)quiz.append(el("p",{},"Hint: “"+w.h+"”"))}
+ const song=w.s?el("label",{className:"pill"},"Add "+NAMES[w.s],el("input",{type:"file",accept:"audio/*",hidden:true,onchange:e=>{}})):"";
+ if(song)song.lastChild.dataset.song=w.s;
+ box.replaceChildren(el("button",{className:"pill",onclick:()=>box.close()},"Close"),song,photo(i),el("p",{className:"letter"},w.a),quiz,msg);
+ if(w.s){if(now==="about")resume=au.currentTime;play(w.s)}
+ box.showModal();box.scrollTop=0}
+box.onclose=()=>{if(now!=="about")play("about",resume)};
+W.forEach((w,i)=>{const lens=el("div",{className:"lens"});if(PHOTOS[i])lens.style.backgroundImage=`url(${PHOTOS[i]})`;
+ $("#stage").append(el("button",{className:"cam "+(i<3?"l":"r"),onclick:()=>open(i)},el("i",{}),el("i",{}),lens,el("b",{},w.n)))});
+function fireworks(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ const cv=$("#sky"),g=cv.getContext("2d"),k=$("#count");let sparks=[];
+ const burst=()=>{cv.width=innerWidth;cv.height=innerHeight;const c=["#ff8fb1","#ffc857","#7ad3c0","#b79cff"][Math.random()*4|0],x=innerWidth*(.1+Math.random()*.8),y=innerHeight*(.08+Math.random()*.4);
+  for(let i=0;i<80;i++){const a=Math.random()*6.283,v=1+Math.random()*5;sparks.push({x,y,c,vx:Math.cos(a)*v,vy:Math.sin(a)*v,n:70})}
+  k.style.color=c;k.style.textShadow=`0 0 18px ${c},0 0 48px ${c}`;setTimeout(()=>{k.style.textShadow="";k.style.color=""},450)};
+ burst();setInterval(burst,900);
+ (function loop(){g.clearRect(0,0,cv.width,cv.height);for(const p of sparks){p.x+=p.vx;p.y+=p.vy;p.vy+=.04;p.n--;g.globalAlpha=Math.max(0,p.n/70);g.fillStyle=p.c;g.fillRect(p.x,p.y,3,4)}sparks=sparks.filter(p=>p.n>0);requestAnimationFrame(loop)})()}
+const end=new Date("2027-01-01T00:00:00+08:00");let done=false;
+function tick(){const s=Math.max(0,Math.ceil((end-Date.now())/1000)),p=n=>String(n).padStart(2,"0");
+ $("#count").textContent=(s>=86400?Math.floor(s/86400)+"d ":"")+[Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].map(p).join(":");
+ if(!s&&!done){done=true;fireworks();$("#title").textContent="HAPPY NEW YEAR, BABYYY!!!";confetti()}}
+tick();setInterval(tick,500);
+(()=>{ // New York skyline: towers, lit windows, two landmarks
+ let h="",n=7;const rnd=()=>(n=(n*16807)%2147483647)/2147483647;
+ const box=(x,y,w,c)=>h+=`<rect x="${x}" y="${y}" width="${w}" height="${400-y}" fill="${c}"/>`;
+ const tower=(x,y,w)=>{box(x,y,w,"#140f2b");for(let a=x+6;a<x+w-6;a+=12)for(let b=y+8;b<395;b+=16)if(rnd()<.25)h+=`<rect x="${a}" y="${b}" width="4" height="6" fill="#ffd86b"/>`};
+ for(let x=0;x<1200;){const w=40+rnd()*45;tower(x,170+rnd()*170,w);x+=w+3}
+ tower(250,120,80);tower(265,85,50);tower(278,60,24);box(288,8,4,"#140f2b");
+ tower(860,120,56);h+='<path d="M860 120Q888 40 888 10Q888 40 916 120Z" fill="#140f2b"/>';
+ $("#city").innerHTML=h})();
+const web=document.createElementNS("http://www.w3.org/2000/svg","svg");web.id="web";web.setAttribute("aria-hidden","true");$("#stage").prepend(web);
+function spin(){const o=$("#stage").getBoundingClientRect(),mid=e=>{const b=e.getBoundingClientRect();return[b.left-o.left+b.width/2,b.top-o.top+b.height/2]};
+ const c=[...document.querySelectorAll(".cam")].map(mid),d=mid(disc);
+ const line=(a,b)=>`<path d="M${a}Q${(a[0]+b[0])/2},${(a[1]+b[1])/2+26} ${b}"/><path d="M${a}Q${(a[0]+b[0])/2},${(a[1]+b[1])/2-14} ${b}"/>`;
+ web.innerHTML=[[0,1],[1,2],[3,4],[4,5],[0,3],[2,5]].map(([a,b])=>line(c[a],c[b])).join("")+c.map(p=>line(p,d)).join("")}
+addEventListener("resize",spin);spin();document.fonts.ready.then(spin);
+play("about");
+</script></body></html>
